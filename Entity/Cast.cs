@@ -1,0 +1,13 @@
+﻿namespace MovieAppWeb.Entity
+{
+    public class Cast
+    {
+        public int CastId { get; set; }
+        public Movie Movie { get; set; } // Navigation Property
+        public int MovieId { get; set; }
+        public Person Person { get; set; } // Navigation Property
+        public int PersonId { get; set; }
+        public string Name { get; set; }
+        public string Character { get; set; }
+    }
+}

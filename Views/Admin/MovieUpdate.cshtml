@@ -1,0 +1,67 @@
+﻿@using MovieAppWeb.ViewComponents
+@model AdminEditMovieViewModel
+
+<h1>EDIT MOVIE</h1>
+<hr />
+<form method="post" asp-controller="Admin" asp-action="MovieUpdate" enctype="multipart/form-data">
+<div class="row">
+    <div class="col-md-8">
+       
+            <input type="hidden" asp-for="MovieId" />
+
+            <!-- Film Başlığı -->
+            <div class="form-group">
+                <label asp-for="Title"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <!-- Açıklama -->
+            <div class="form-group">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <!-- Poster Yükle -->
+            <div class="form-group">
+                <label for="image">Poster</label>
+                <input type="file" name="image" id="image" class="form-control" accept="image/*" />
+                <small class="text-muted">Yüklersen mevcut resmi değiştirir.</small>
+            </div>
+
+            <!-- Kaydet Butonu -->
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+
+
+    </div>
+    <div class="col-md-4">
+        @foreach (var item in (List<Genre>)ViewBag.Genres)
+        {
+            <div class="form-check">
+                <input class="form-check-input" 
+                type="checkbox" 
+                name="genreIds"
+                value="@item.GenreId" 
+                id="genre_@(item.GenreId)" @(Model.SelectedGenres.Any(i=>i.GenreId==item.GenreId)?"checked":"")>
+                <label class="form-check-label" for="genre_@(item.GenreId)">
+					@item.Name
+                </label>
+            </div>
+        }
+    </div>
+</div>
+</form>
+
+@section scripts{
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        tinymce.init({
+            selector: 'textarea[name="Description"]',
+            plugins: 'lists link code',
+            toolbar: 'undo redo | bold italic | bullist numlist | link | code',
+            menubar: false,
+            height: 300
+        });
+    </script>
+}

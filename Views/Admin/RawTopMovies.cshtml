@@ -1,0 +1,15 @@
+@model List<MovieAppWeb.Entity.Movie>
+
+<h1>Top 5 Movies (Raw SQL)</h1>
+<ul class="list-group">
+@foreach (var m in Model)
+{
+    <li class="list-group-item d-flex justify-content-between">
+        <span>@m.Title</span>
+        <small class="text-muted">@m.MovieId</small>
+    </li>
+}
+</ul>
+
+
+

@@ -1,0 +1,38 @@
+﻿@model Movie
+
+<h1>CREATE MOVIE</h1>
+<hr />
+
+<form method="post" asp-controller="Movies" asp-action="Create">
+    <!-- Film Başlığı -->
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <!-- Açıklama -->
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <!-- Poster URL -->
+    <div class="form-group">
+        <label asp-for="ImageUrl"></label>
+        <input asp-for="ImageUrl" class="form-control" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+
+    <!-- Çoklu Tür (Genres) Seçimi -->
+    <div class="form-group">
+        <label>Genres</label>
+        <select name="selectedGenres" asp-items="@ViewBag.Genres" multiple class="form-control">
+        </select>
+        <small class="text-muted">Birden fazla tür seçmek için CTRL (Windows) veya CMD (Mac) tuşunu basılı tut.</small>
+    </div>
+
+    <!-- Kaydet Butonu -->
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>

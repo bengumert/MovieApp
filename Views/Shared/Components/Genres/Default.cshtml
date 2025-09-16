@@ -1,0 +1,20 @@
+﻿@model List<Genre>
+
+<div class="list-group">
+    <!-- Tüm Filmler -->
+    <a href="@Url.Action("List", "Movies", new { id = 0 })"
+       class="list-group-item list-group-item-action @(ViewBag.SelectedGenre == "0" ? "active" : "")">
+        Tüm Filmler
+    </a>
+
+    <!-- Kategoriler -->
+    @foreach (var genre in Model)
+    {
+        <a href="@Url.Action("List", "Movies", new { id = genre.GenreId })"
+           class="list-group-item list-group-item-action @(ViewBag.SelectedGenre == genre.GenreId.ToString() ? "active" : "")">
+            @genre.Name
+        </a>
+    }
+</div>
+
+

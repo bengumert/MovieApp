@@ -1,0 +1,26 @@
+﻿@model Movie
+
+@Model.Title 
+<br/>
+@Model.Description
+
+
+<div class="card">
+	<div class="row">
+		<div class="col-md-3">
+			<img src="~/img/@Model.ImageUrl" class="img-fluid">
+		</div>
+		<div class="col-md-9">
+			<div class="card-body">
+				<h5 class="card-title">@Model.Title</h5>
+				<p class="card-text">@Model.Description</p>
+		</div>
+	</div>
+</div>
+@if (TempData["Message"] != null)
+{
+	@section message
+	{
+		@await Html.PartialAsync("_message", (string)TempData["Message"])
+	}
+}

@@ -1,0 +1,12 @@
+wwwroot\css\style.css
+wwwroot\img\1.jpg
+wwwroot\img\2.jpg
+wwwroot\img\3.jpg
+wwwroot\img\4.jpg
+wwwroot\img\5.jpg
+wwwroot\img\6.jpg
+wwwroot\img\person1.jpg
+wwwroot\img\person2.jpg
+wwwroot\img\user1.jpg
+wwwroot\img\user2.jpg
+wwwroot\js\script.js
